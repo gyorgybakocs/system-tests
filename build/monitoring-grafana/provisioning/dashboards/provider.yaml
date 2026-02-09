@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: 'Dynamic Benchmark Dashboards'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      # This path will be the volume mount point
+      path: /var/lib/grafana/dashboards

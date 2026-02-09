@@ -9,3 +9,13 @@ services:
     image: ${CUSTOM_BENCHMARK_CLIENT_IMAGE}
     env_file:
       - .env
+  
+  ${GRAFANA_SERVICE}:
+    build:
+      context: .
+      dockerfile: ${GRAFANA_SERVICE}/Dockerfile
+      args:
+        ORIGINAL_GRAFANA_IMAGE: ${ORIGINAL_GRAFANA_IMAGE}
+    image: ${CUSTOM_GRAFANA_IMAGE}
+    env_file:
+      - .env

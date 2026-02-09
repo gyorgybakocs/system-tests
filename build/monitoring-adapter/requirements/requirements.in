@@ -1,0 +1,13 @@
+# Core API & Web Server
+flask
+
+# Data Storage
+redis
+
+# Prometheus Protocol Handling
+python-snappy
+protobuf
+prometheus-remote-writer
+
+# Metrics & Monitoring
+prometheus-client

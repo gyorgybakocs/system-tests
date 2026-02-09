@@ -1,0 +1,16 @@
+[analytics]
+reporting_enabled = ${GF_ANALYTICS_REPORTING_ENABLED}
+check_for_updates = ${GF_CHECK_FOR_UPDATES}
+
+[security]
+admin_user = ${GF_SECURITY_ADMIN_USER}
+admin_password = ${GF_SECURITY_ADMIN_PASSWORD}
+
+[users]
+allow_sign_up = ${GF_USERS_ALLOW_SIGN_UP}
+
+[auth.anonymous]
+enabled = ${GF_AUTH_ANONYMOUS_ENABLED}
+
+[paths]
+provisioning = /etc/grafana/provisioning

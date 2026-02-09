@@ -4,7 +4,7 @@ FROM ${ORIGINAL_PROMETHEUS_IMAGE}
 USER root
 
 # Copy the generated configuration from host
-COPY monitoring-prometheus/prometheus.yml /etc/prometheus/prometheus.yml
+COPY monitoring-prometheus/prometheus.yaml /etc/prometheus/prometheus.yaml
 
 # Create directories for dynamic project targets and TSDB data
 RUN mkdir -p /etc/prometheus/projects /prometheus && \

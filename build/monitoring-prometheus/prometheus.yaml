@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 1s
+  evaluation_interval: 1s
+
+scrape_configs:
+  # Monitoring the benchmark-client itself (fixed target)
+  - job_name: 'benchmark-client'
+    static_configs:
+      - targets: ['benchmark-client:8000']
+
+  # Dynamic project targets (vLLM, Ollama, etc.) via volume-mounted JSON files
+  - job_name: 'dynamic-project-targets'
+    file_sd_configs:
+      - files:
+          - '/etc/prometheus/projects/*.json'
+        refresh_interval: 5s
+
+# Data persistence: Remote write to our custom Redis Adapter
+remote_write:
+  - url: "http://monitoring-adapter:9201/write"
+    queue_config:
+      capacity: 1000
+      max_shards: 100
+      max_samples_per_send: 100

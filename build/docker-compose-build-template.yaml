@@ -4,7 +4,6 @@ services:
       context: .
       dockerfile: ${BENCHMARK_CLIENT_SERVICE}/Dockerfile
       args:
-        CUSTOM_BENCHMARK_CLIENT_IMAGE: ${CUSTOM_BENCHMARK_CLIENT_IMAGE}
         ORIGINAL_BENCHMARK_CLIENT_IMAGE: ${ORIGINAL_BENCHMARK_CLIENT_IMAGE}
     image: ${CUSTOM_BENCHMARK_CLIENT_IMAGE}
     env_file:
@@ -19,3 +18,28 @@ services:
     image: ${CUSTOM_GRAFANA_IMAGE}
     env_file:
       - .env
+
+  ${PROMETHEUS_SERVICE}:
+    build:
+      context: .
+      dockerfile: ${PROMETHEUS_SERVICE}/Dockerfile
+      args:
+        ORIGINAL_PROMETHEUS_IMAGE: ${ORIGINAL_PROMETHEUS_IMAGE}
+    image: ${CUSTOM_PROMETHEUS_IMAGE}
+
+  ${REDIS_SERVICE}:
+    build:
+      context: .
+      dockerfile: ${REDIS_SERVICE}/Dockerfile
+      args:
+        ORIGINAL_REDIS_IMAGE: ${ORIGINAL_REDIS_IMAGE}
+    image: ${CUSTOM_REDIS_IMAGE}
+
+  ${PROMETHEUS_REDIS_ADAPTER_SERVICE}:
+    build:
+      context: .
+      dockerfile: ${PROMETHEUS_REDIS_ADAPTER_SERVICE}/Dockerfile
+      args:
+        ORIGINAL_PROMETHEUS_REDIS_ADAPTER_IMAGE: ${ORIGINAL_PROMETHEUS_REDIS_ADAPTER_IMAGE}
+        PROMETHEUS_REDIS_ADAPTER_PORT: ${PROMETHEUS_REDIS_ADAPTER_PORT}
+    image: ${CUSTOM_PROMETHEUS_REDIS_ADAPTER_IMAGE}

@@ -1,0 +1,11 @@
+services:
+  ${BENCHMARK_CLIENT_SERVICE}:
+    build:
+      context: .
+      dockerfile: ${BENCHMARK_CLIENT_SERVICE}/Dockerfile
+      args:
+        CUSTOM_BENCHMARK_CLIENT_IMAGE: ${CUSTOM_BENCHMARK_CLIENT_IMAGE}
+        ORIGINAL_BENCHMARK_CLIENT_IMAGE: ${ORIGINAL_BENCHMARK_CLIENT_IMAGE}
+    image: ${CUSTOM_BENCHMARK_CLIENT_IMAGE}
+    env_file:
+      - .env

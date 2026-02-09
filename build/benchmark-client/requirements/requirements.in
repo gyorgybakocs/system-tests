@@ -1,0 +1,15 @@
+# Core communication
+openai>=1.0.0
+requests
+aiohttp
+
+# Data handling
+pandas
+numpy
+
+# CLI & UX
+typer
+tqdm
+
+# Monitoring (Optional but recommended)
+prometheus-client

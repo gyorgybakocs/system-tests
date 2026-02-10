@@ -1,0 +1,85 @@
+services:
+  ${BENCHMARK_CLIENT_SERVICE}:
+    image: ${CUSTOM_BENCHMARK_CLIENT_IMAGE}
+    container_name: ${BENCHMARK_CLIENT_SERVICE}
+    ports:
+      - "${BENCHMARK_CLIENT_PORT}:${BENCHMARK_CLIENT_INTERNAL_PORT}"
+    volumes:
+      - ./deploy/projects:/app/projects
+      - ${BENCHMARK_CLIENT_SERVICE}-data:/app/data
+    depends_on:
+      - ${PROMETHEUS_SERVICE}
+      - ${LOKI_SERVICE}
+    networks:
+      internal_net:
+        ipv4_address: "${BENCHMARK_CLIENT_IP}"
+
+  ${GRAFANA_SERVICE}:
+    image: ${CUSTOM_GRAFANA_IMAGE}
+    container_name: ${GRAFANA_SERVICE}
+    ports:
+      - "${GRAFANA_PORT}:${GRAFANA_INTERNAL_PORT}"
+    volumes:
+      - ${GRAFANA_SERVICE}-data:/var/lib/grafana
+    depends_on:
+      - ${PROMETHEUS_SERVICE}
+      - ${LOKI_SERVICE}
+    networks:
+      internal_net:
+        ipv4_address: "${GRAFANA_IP}"
+    environment:
+      - GF_ANALYTICS_REPORTING_ENABLED=false
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+
+  ${PROMETHEUS_SERVICE}:
+    image: ${CUSTOM_PROMETHEUS_IMAGE}
+    container_name: ${PROMETHEUS_SERVICE}
+    restart: unless-stopped
+    ports:
+      - "${PROMETHEUS_PORT}:${PROMETHEUS_INTERNAL_PORT}"
+    volumes:
+      - ./deploy/projects:/etc/prometheus/projects:ro
+      - ${PROMETHEUS_SERVICE}-data:/prometheus
+    networks:
+      internal_net:
+        ipv4_address: "${PROMETHEUS_IP}"
+    environment:
+      - PROM_RETENTION_TIME=180d
+
+  ${LOKI_SERVICE}:
+    image: ${CUSTOM_LOKI_IMAGE}
+    container_name: ${LOKI_SERVICE}
+    restart: unless-stopped
+    ports:
+      - "${LOKI_PORT}:${LOKI_INTERNAL_PORT}"
+    volumes:
+      - ${LOKI_SERVICE}-data:/loki
+    networks:
+      internal_net:
+        ipv4_address: "${LOKI_IP}"
+
+  ${PROMTAIL_SERVICE}:
+    image: ${CUSTOM_PROMTAIL_IMAGE}
+    container_name: ${PROMTAIL_SERVICE}
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - ${LOKI_SERVICE}
+    networks:
+      internal_net:
+        ipv4_address: "${PROMTAIL_IP}"
+
+networks:
+  internal_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${INTERNAL_SUBNET}
+
+volumes:
+  ${BENCHMARK_CLIENT_SERVICE}-data:
+  ${GRAFANA_SERVICE}-data:
+  ${PROMETHEUS_SERVICE}-data:
+  ${LOKI_SERVICE}-data:
